@@ -1,5 +1,5 @@
 // Контактная почта для заявок. Замените на реальный адрес.
-const BOOKING_EMAIL = 'info@example.com';
+const BOOKING_EMAIL = 'hello@gorodryadom.pl';
 
 const toggle = document.querySelector('.nav__toggle');
 const list = document.querySelector('.nav__list');
@@ -32,7 +32,7 @@ form.addEventListener('submit', e => {
   const body = [
     'Заезд: ' + d.get('from'), 'Выезд: ' + d.get('to'),
     'Гостей: ' + d.get('guests'), 'Пакет: ' + d.get('package'),
-    'Имя: ' + d.get('name'), 'Контакт: ' + d.get('contact'),
+    'Промокод: ' + (d.get('promo') || '—'), 'Имя: ' + d.get('name'), 'Контакт: ' + d.get('contact'),
     'Комментарий: ' + (d.get('comment') || '—')
   ].join('\n');
   location.href = 'mailto:' + BOOKING_EMAIL + '?subject=' + encodeURIComponent('Заявка на проживание — Город рядом') + '&body=' + encodeURIComponent(body);

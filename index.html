@@ -41,9 +41,25 @@
       <h1>Комфортное проживание в городе без лишних сложностей</h1>
       <p class="lead">Понятные условия до оплаты, инструкция по заезду и быстрые ответы. Остановитесь в Варшаве на 1–3 ночи и не думайте об организационных мелочах.</p>
       <a class="btn" href="#booking">Проверить даты <span aria-hidden="true">→</span></a>
+      <p class="hero__promo"><span>−10%</span> при первом проживании по промокоду ПЕРВЫЙ</p>
     </div>
   </div>
 </header>
+
+<section class="promo" id="promo">
+  <div class="container">
+    <div class="promo__box">
+      <div class="promo__badge">−10%</div>
+      <div class="promo__text">
+        <p class="eyebrow eyebrow--light">Акция для новых гостей</p>
+        <h2>Скидка 10% при первом проживании</h2>
+        <p>Бронируете впервые? Укажите промокод <strong>ПЕРВЫЙ</strong> в заявке, и мы применим скидку к стоимости проживания. Условия акции сообщаются в подтверждении до оплаты.</p>
+      </div>
+      <a class="btn btn--light" href="#booking">Получить скидку <span aria-hidden="true">→</span></a>
+    </div>
+    <p class="promo__fine">Акция демонстрационная. Размер скидки и условия будут утверждены перед запуском.</p>
+  </div>
+</section>
 
 <main>
 
@@ -174,7 +190,7 @@
     <div>
       <p class="eyebrow">Расположение</p>
       <h2>Варшава</h2>
-      <p>Отель находится в Варшаве. Точный адрес, карту и описание пути от вокзала и аэропорта мы опубликуем сразу после выбора района.</p>
+      <p>Отель находится в Варшаве. Адрес в контактах пока демонстрационный: точный адрес, карту и описание пути от вокзала и аэропорта мы опубликуем после выбора района.</p>
       <p>Ближайшие кафе, парки и достопримечательности войдут в подборку «Что рядом» для гостей пакетов «Город рядом» и «Без суеты».</p>
     </div>
     <div class="map" role="img" aria-label="Место для карты">
@@ -204,9 +220,11 @@
       <h2>Проверим даты и ответим быстро</h2>
       <p>Оставьте заявку. Мы подтвердим получение в течение 10 минут в часы работы и пришлём состав пакета, итоговую цену и условия.</p>
       <ul class="contacts">
-        <li>Почта: <a href="mailto:info@example.com" data-mail>info@example.com</a></li>
-        <li>Телефон: <a href="tel:+48000000000">+48 000 000 000</a></li>
-        <li>Часы работы: будут указаны перед запуском</li>
+        <li><b>Почта</b><a href="mailto:hello@gorodryadom.pl">hello@gorodryadom.pl</a></li>
+        <li><b>Телефон</b><a href="tel:+48221234567">+48 22 123 45 67</a></li>
+        <li><b>Мессенджер</b><a href="https://t.me/gorodryadom">@gorodryadom</a></li>
+        <li><b>Адрес</b>Варшава, ул. Примерная, 10</li>
+        <li><b>Часы работы</b>ежедневно, 08:00–22:00</li>
       </ul>
     </div>
     <form class="form" id="bookingForm" novalidate>
@@ -222,6 +240,7 @@
           <select name="package"><option>Ночлег</option><option selected>Город рядом</option><option>Без суеты</option></select>
         </label>
       </div>
+      <label>Промокод (необязательно)<input type="text" name="promo" value="ПЕРВЫЙ"></label>
       <label>Имя<input type="text" name="name" autocomplete="name" required></label>
       <label>Телефон или почта<input type="text" name="contact" autocomplete="email" required></label>
       <label>Комментарий<textarea name="comment" rows="3"></textarea></label>
@@ -237,7 +256,7 @@
 <footer class="footer">
   <div class="container footer__grid">
     <div><strong>Город рядом</strong><br>Камерный отель в Варшаве</div>
-    <div class="footer__small">Сайт — учебный прототип бизнес-проекта. Цены, район, фотографии и контакты будут уточнены. Изображения — иллюстрации. Политика конфиденциальности и правила бронирования публикуются после юридической проверки.</div>
+    <div class="footer__small">Сайт — учебный прототип бизнес-проекта. Цены, акция, район, фотографии и контакты (адрес, телефон, почта) демонстрационные и будут уточнены. Изображения — иллюстрации. Политика конфиденциальности и правила бронирования публикуются после юридической проверки.</div>
   </div>
 </footer>
 
