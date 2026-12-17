@@ -178,3 +178,16 @@ details{background:#fffaf0;border:0;border-radius:14px;padding:1.1rem 1.4rem;mar
 .hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .form__hint--ok{color:var(--olive)!important;font-weight:600}
 .form .btn:disabled{opacity:.7;cursor:progress}
+
+/* категория и документы */
+.stars{display:inline-flex;align-items:center;gap:.7rem;font-size:.85rem;letter-spacing:.04em;margin-bottom:1rem;background:rgba(251,244,230,.14);backdrop-filter:blur(6px);border:1px solid rgba(251,244,230,.3);border-radius:999px;padding:.35rem 1rem .35rem .8rem}
+.stars span{color:var(--gold);font-size:1.05rem;letter-spacing:.12em}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:2rem}
+.doc{background:#fffaf0;border-radius:var(--r);padding:1.8rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.4rem}
+.doc p{margin:0;color:var(--muted);font-size:.95rem}
+.doc__stars{color:var(--gold);font-size:2rem;letter-spacing:.15em}
+.doc__icon{font-size:2rem;color:var(--terra);opacity:.6;line-height:1}
+.doc--empty{background:transparent;border:2px dashed rgba(168,65,42,.4);box-shadow:none}
+.doc__status{margin-top:auto;padding-top:.8rem;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+@media (max-width:960px){.docs{grid-template-columns:1fr}}
+@media (max-width:760px){.nav__list{max-height:70vh;overflow:auto}}
