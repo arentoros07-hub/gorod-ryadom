@@ -3,6 +3,8 @@
  * Вставьте этот код в Apps Script, привязанный к таблице (Расширения → Apps Script).
  */
 const SHEET_NAME = 'Заявки';
+// Таблица «Заявки — Город рядом» в Google аккаунте проекта
+const SPREADSHEET_ID = '1XL_FaI0yig35s0p0FAYhzn7F9VDffssTb4Me9o2-Sx0';
 // Необязательно: почта, на которую приходит уведомление о каждой заявке. Оставьте '' чтобы отключить.
 const NOTIFY_EMAIL = '';
 const HEADERS = ['Дата заявки', 'Заезд', 'Выезд', 'Гостей', 'Пакет', 'Промокод', 'Имя', 'Контакт', 'Комментарий', 'Согласие', 'Страница'];
@@ -19,7 +21,7 @@ function doPost(e) {
     const name = clean_(p.name), contact = clean_(p.contact);
     if (!name || !contact || !p.from || !p.to) return json_({ ok: false, error: 'missing_fields' });
 
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
     let sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
     if (sheet.getLastRow() === 0) {
       sheet.appendRow(HEADERS);
