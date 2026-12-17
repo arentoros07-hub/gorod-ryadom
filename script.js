@@ -2,7 +2,7 @@
 const BOOKING_EMAIL = 'hello@gorodryadom.pl';
 // Адрес веб-приложения Google Apps Script (оканчивается на /exec). Инструкция: google-sheets/SETUP.md.
 // Если пусто, заявка откроется письмом в почтовой программе.
-const SHEET_ENDPOINT = '';
+const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzt4Z0XlQx0IP_AQJ_usJHQkHTx7XT1SSGopT51izW8CAptwyZzyfQQq6Axopqxeu4C/exec';
 
 const toggle = document.querySelector('.nav__toggle');
 const list = document.querySelector('.nav__list');
