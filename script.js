@@ -1,5 +1,8 @@
 // Контактная почта для заявок. Замените на реальный адрес.
 const BOOKING_EMAIL = 'hello@gorodryadom.pl';
+// Адрес веб-приложения Google Apps Script (оканчивается на /exec). Инструкция: google-sheets/SETUP.md.
+// Если пусто, заявка откроется письмом в почтовой программе.
+const SHEET_ENDPOINT = '';
 
 const toggle = document.querySelector('.nav__toggle');
 const list = document.querySelector('.nav__list');
@@ -29,6 +32,11 @@ form.addEventListener('submit', e => {
   }
   if (!ok) { hint.textContent = 'Заполните выделенные поля.'; return; }
   const d = new FormData(form);
+  if (SHEET_ENDPOINT) { sendToSheet(d); return; }
+  sendByMail(d);
+});
+
+function sendByMail(d) {
   const body = [
     'Заезд: ' + d.get('from'), 'Выезд: ' + d.get('to'),
     'Гостей: ' + d.get('guests'), 'Пакет: ' + d.get('package'),
@@ -37,4 +45,27 @@ form.addEventListener('submit', e => {
   ].join('\n');
   location.href = 'mailto:' + BOOKING_EMAIL + '?subject=' + encodeURIComponent('Заявка на проживание — Город рядом') + '&body=' + encodeURIComponent(body);
   hint.textContent = 'Открываем письмо в вашей почтовой программе.';
-});
+}
+
+async function sendToSheet(d) {
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = 'Отправляем…';
+  hint.textContent = '';
+  d.set('agree', form.agree.checked ? 'yes' : '');
+  d.set('page', location.href);
+  try {
+    // text/plain-подобный запрос без предварительной проверки CORS; ответ читаем из JSON
+    const res = await fetch(SHEET_ENDPOINT, { method: 'POST', body: new URLSearchParams(d) });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'error');
+    form.reset();
+    form.promo.value = 'ПЕРВЫЙ';
+    hint.textContent = 'Спасибо, заявка отправлена. Мы свяжемся с вами в ближайшее время.';
+    hint.classList.add('form__hint--ok');
+  } catch (err) {
+    hint.classList.remove('form__hint--ok');
+    hint.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз или напишите на ' + BOOKING_EMAIL + '.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Отправить заявку';
+  }
+}

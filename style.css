@@ -174,3 +174,7 @@ details{background:#fffaf0;border:0;border-radius:14px;padding:1.1rem 1.4rem;mar
   .promo__box{flex-direction:column;text-align:center;padding:1.8rem 1.4rem}
   .steps li{padding:4.2rem 1.2rem 1.4rem;min-height:0}
 }
+
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.form__hint--ok{color:var(--olive)!important;font-weight:600}
+.form .btn:disabled{opacity:.7;cursor:progress}
